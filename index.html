@@ -217,7 +217,8 @@ body.locked{overflow:hidden}
 .feat:hover{background:rgba(12,30,20,.75)}
 .intro-h{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:10px 0 16px}
 /* collaborations */
-.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.logos li{flex:0 1 calc((100% - 42px)/4)}
 .logos li{min-height:128px}
 .logos li{background:#fff;border-radius:18px;min-height:112px;display:grid;place-items:center;padding:16px;text-align:center;border:1px solid var(--line);transition:border-color .2s ease,transform .2s ease}
 .logos li:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -308,7 +309,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:36px;padding-top:44px}
-  .logos{grid-template-columns:repeat(3,1fr)}
+  .logos li{flex-basis:calc((100% - 28px)/3)}
   .portrait{width:min(78%,340px)}
   .about,.contact{grid-template-columns:1fr;gap:32px}
   .awards{grid-template-columns:1fr}
@@ -324,7 +325,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
 }
 @media (max-width:620px){
   .tile{aspect-ratio:4/5}
-  .logos{grid-template-columns:1fr 1fr}
+  .logos li{flex-basis:calc((100% - 14px)/2)}
   .banner-in{padding-block:48px 84px}
   .feat{left:max(20px,env(safe-area-inset-left,0px));right:auto;font-size:12.5px}
   .sound{padding:9px 13px;font-size:12.5px}
@@ -451,7 +452,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
   </div></section>
 
   <section id="kolaborasi" class="block gut"><div class="wrap">
-    <div class="head"><div><span class="eyebrow" data-i18n="collabEyebrow">Collaborations</span><h2 data-i18n="collabTitle">Organisations I've worked with</h2></div><p class="muted" style="max-width:44ch;margin:0" data-i18n="collabSub">Clients, partners, and institutions from my projects and research.</p></div>
+    <div class="head"><div><span class="eyebrow" data-i18n="collabEyebrow">Clients &amp; Partners</span><h2 data-i18n="collabTitle">Organisations I've worked with</h2></div><p class="muted" style="max-width:44ch;margin:0" data-i18n="collabSub">Clients, partners, and institutions from my projects and research.</p></div>
     <ul class="logos" id="logos"></ul>
   </div></section>
 
@@ -515,7 +516,7 @@ const UI={
   welcome:"Welcome to the portfolio of",enter:"Enter portfolio",
   bannerLabel:"Featured project",bannerLead:"Designing green, livable places where nature and the city meet.",featured:"Featured · Nirwana Lembah Arjuno · 2nd place 2025 →",
   introEyebrow:"Hello, I'm Ajrina",introTitle:"Landscape and urban planning, from the regional map to the site detail.",
-  collabEyebrow:"Collaborations",collabTitle:"Organisations I've worked with",collabSub:"Clients, partners, and institutions from my projects and research.",
+  collabEyebrow:"Clients & Partners",collabTitle:"Organisations I've worked with",collabSub:"Clients, partners, and institutions from my projects and research.",
   footNote:"All images are watermarked. Please do not reuse without permission.",
   ctaProjects:"See projects →",ctaContact:"Get in touch",statsLabel:"Highlights",statProj:"projects",statAward:"design competition awards",statEdu:"Landscape Architecture · Urban Planning",
   aboutTitle:"Design that grows from its site",
@@ -540,7 +541,7 @@ const UI={
   welcome:"Selamat datang di portofolio",enter:"Masuk ke portofolio",
   bannerLabel:"Proyek unggulan",bannerLead:"Merancang ruang hijau yang layak huni, tempat alam dan kota bertemu.",featured:"Unggulan · Nirwana Lembah Arjuno · Juara 2 2025 →",
   introEyebrow:"Halo, saya Ajrina",introTitle:"Perencanaan lanskap dan kota, dari peta wilayah sampai detail tapak.",
-  collabEyebrow:"Kolaborasi",collabTitle:"Instansi dan mitra kerja",collabSub:"Klien, mitra, dan institusi dari proyek dan riset saya.",
+  collabEyebrow:"Klien & Mitra",collabTitle:"Instansi dan mitra kerja",collabSub:"Klien, mitra, dan institusi dari proyek dan riset saya.",
   footNote:"Semua gambar diberi watermark. Mohon tidak digunakan tanpa izin.",
   ctaProjects:"Lihat proyek →",ctaContact:"Hubungi saya",statsLabel:"Ringkasan",statProj:"proyek",statAward:"juara sayembara desain",statEdu:"Arsitektur Lanskap · PWK",
   aboutTitle:"Desain yang tumbuh dari tapaknya",
@@ -569,7 +570,8 @@ const C=[
  {id:"aws",n:"Amazon Web Services"},
  {id:"kab-karawang",n:"Pemerintah Kabupaten Karawang"},
  {id:"pemkot-bekasi",n:"Pemerintah Kota Bekasi"},
- {id:"al-arabi",n:"Al-'Arabi"}
+ {id:"al-arabi",n:"Al-'Arabi"},
+ {id:"green-saujana",n:"Green Saujana Nursery"}
 ];
 
 /* ---------- content: {en, id} pairs ---------- */
